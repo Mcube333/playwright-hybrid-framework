@@ -2,6 +2,15 @@
 
 Web UI and API test automation built with Playwright for Java, TestNG, and Allure.
 
+<p align="center">
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#run-commands">Run Commands</a> ·
+  <a href="#reports">Reports</a> ·
+  <a href="#project-layout">Layout</a> ·
+  <a href="#parallelism">Parallelism</a> ·
+  <a href="#ci">CI</a>
+</p>
+
 ## Prerequisites
 
 - Java 17+
@@ -69,11 +78,11 @@ npx playwright show-trace artifacts/traces/<test>.zip
 
 ## Project layout
 
-- `src/main/java/com/playwright/framework/config` - configuration loading (`Config`)
-- `src/main/java/com/playwright/framework/core` - browser lifecycle and tracing (`PlaywrightManager`)
-- `src/main/java/com/playwright/framework/pages` - page object models
-- `src/main/java/com/playwright/framework/api` - API helper (`ApiClient`)
-- `src/test/java/com/playwright/tests` - TestNG tests and listeners
+- `src/main/java/com/playwright/framework/` - core framework (`Config`, `PlaywrightManager`, `BasePage`, `LoginPage`, `InventoryPage`, `ApiClient`)
+- `src/main/java/com/framework/` - shared utilities (`ConfigManager`, `PlaywrightManager`, `RetryAnalyzer`, `RetryTransformer`, `TestListener`, `WaitUtils`, `RandomDataUtils`)
+- `src/test/java/com/playwright/tests/` - Web UI & API TestNG tests (`LoginTest`, `PostsApiTest`) and `FailureListener`
+- `src/test/java/com/tests/` - extended page objects (`pages/furlenco/`) and base classes
+- `docs/test-case-traceability.md` - test case traceability matrix
 - `src/test/resources/config.properties` - default configuration values
 - `.github/workflows/tests.yml` - CI workflow for push, PR, and manual runs
 
